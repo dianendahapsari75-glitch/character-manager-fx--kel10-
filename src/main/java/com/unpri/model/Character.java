@@ -11,7 +11,26 @@ public class Character {
     private int mana;
 
     public Character(String name, CharacterType type, int level) {
-        this.name = name;
+
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                "Character name cannot be empty."
+            );
+        }
+
+        if (type == null) {
+            throw new IllegalArgumentException(
+                "Character type cannot be null."
+            );
+        }
+
+        if (level < 1 || level > 99) {
+            throw new IllegalArgumentException(
+                "Level must be between 1 and 99."
+            );
+        }
+
+        this.name = name.trim();
         this.type = type;
         this.level = level;
         this.hitPoints = 100 + (level * 10);
