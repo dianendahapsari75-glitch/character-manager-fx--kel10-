@@ -14,8 +14,14 @@ public class CharacterManager {
                         character.getName().equalsIgnoreCase(name));
     }
 
-    public void addCharacter(Character character) {
+    public boolean addCharacter(Character character) {
+
+        if (character == null || isNameTaken(character.getName())) {
+            return false;
+        }
+
         characters.add(character);
+        return true;
     }
 
     public List<Character> getAllCharacters() {

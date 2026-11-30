@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="600" prefWidth="850" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.unpri.CharacterController">
+
+    <!-- HEADER -->
+    <top>
+        <HBox alignment="CENTER_LEFT" prefHeight="33.0" prefWidth="658.0" spacing="10">
+            <padding>
+                <Insets bottom="20" left="25" right="25" top="20" />
+            </padding>
+            <Label style="-fx-font-size: 26px; -fx-font-weight: bold;" text="CHARACTER MANAGER" />
+        </HBox>
+    </top>
+
+    <!-- FORM -->
+    <left>
+        <VBox prefWidth="230" spacing="12">
+            <padding>
+                <Insets bottom="20" left="25" right="20" top="20" />
+            </padding>
+
+            <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Add New Character" />
+
+            <Label text="Character Name" />
+            <TextField fx:id="nameField" promptText="Enter character name" />
+
+            <Label text="Character Type" />
+            <ComboBox fx:id="typeComboBox" maxWidth="Infinity" promptText="Select type" />
+
+            <Label text="Level" />
+            <Spinner fx:id="levelSpinner" maxWidth="Infinity" />
+
+            <Button fx:id="saveButton" maxWidth="Infinity" onAction="#handleSave" text="Save Character" />
+
+            <Button fx:id="resetButton" maxWidth="Infinity" onAction="#handleReset" text="Reset" />
+        </VBox>
+    </left>
+
+    <!-- CHARACTER CARDS -->
+    <center>
+        <VBox spacing="12">
+            <padding>
+                <Insets bottom="20" left="10" right="20" top="20" />
+            </padding>
+
+            <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Character List" />
+
+            <ScrollPane fitToWidth="true" prefHeight="475.0" prefWidth="739.0" VBox.vgrow="ALWAYS">
+                <content>
+                    <VBox fx:id="characterList" fillWidth="true" spacing="12">
+                        <padding>
+                            <Insets bottom="10" left="10" right="10" top="10" />
+                        </padding>
+                    </VBox>
+                </content>
+            </ScrollPane>
+        </VBox>
+    </center>
+
+    <!-- STATUS BAR -->
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="25">
+            <padding>
+                <Insets bottom="15" left="25" right="25" top="15" />
+            </padding>
+
+            <Label fx:id="statusLabel" text="Ready" />
+            <Label fx:id="totalLabel" text="Total Characters: 0" />
+            <Label fx:id="averageLevelLabel" text="Average Level: 0" />
+        </HBox>
+    </bottom>
+</BorderPane>
